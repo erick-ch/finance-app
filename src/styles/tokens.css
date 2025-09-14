@@ -1,0 +1,20 @@
+:root {
+    /* Backgrounds */
+    --color-background: #000000;
+    --color-surface: #2C2C2C;
+
+    /* Brand / Primary */
+    --color-primary: #A291FB;
+
+    /* Finanzas */
+    --color-ingresos: #B0D2C2;
+    --color-gastos: #FAD3D2;
+
+    /* Tipografía */
+    --color-text: #FFFFFF;
+    --color-text-secondary: #B3B3B3;
+}
+
+/* .full-height{
+    height: 100-vh;
+} */
