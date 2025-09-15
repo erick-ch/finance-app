@@ -27,7 +27,7 @@ El objetivo del proyecto es aprender **Lit v3** mientras se desarrolla una app f
 Clona el repositorio e instala las dependencias:
 
 ```bash
-git clone https://github.com/usuario/proyecto-finanzas.git
-cd proyecto-finanzas
+git clone https://github.com/erick-ch/finance-app.git
+cd finance-app
 npm install
 npm run dev
