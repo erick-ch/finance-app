@@ -12,7 +12,7 @@ class ToggleSwitch extends LitElement {
 
     constructor() {
         super();
-        this._isIncome = false; // Por defecto, 'Ingreso' está activo
+        this._isIncome = false;
     }
 
     _toggleState(isIncome) {

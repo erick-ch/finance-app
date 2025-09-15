@@ -2,7 +2,7 @@ import { html, LitElement, unsafeCSS } from "lit";
 import tailwind from '../tailwind.generated.css?inline';
 import '../components/card-movement';
 import '../components/input-control';
-import { formatThousands } from "../Utils/format";
+import '../components/modal-detail';
 
 export class MovementPage extends LitElement {
 
@@ -80,47 +80,17 @@ export class MovementPage extends LitElement {
             </div>
             </div>
 
-            ${this._movementDetail
-                ? html`
-            <div class="fixed inset-0 bg-black/70 bg-opacity-70 flex items-center justify-center z-50 p-4"
-            @click=${this.closeModal}>
-            <div class="bg-[#2d2d2d] rounded-2xl shadow-xl max-w-sm w-full p-6 text-white text-base font-sans" @click=${e =>
-                        e.stopPropagation()}
-                >
-                <div class="flex items-center justify-between mb-8">
-                <h1 class="text-xl font-medium">Monto</h1>
-                <span
-                    class="${this._movementDetail.type === 'income' ? 'text-[#B0D2C2]' : 'text-[#FAD3D2]'} text-2xl font-semibold">
-                    ${this._movementDetail.type === 'income' ? '+ ' : '- '}${this._movementDetail.currency}
-                    ${formatThousands(this._movementDetail.amount)}
-                </span>
-                </div>
-
-                <div class="space-y-6">
-                <div class="grid grid-cols-2">
-                    <span class="text-gray-400">Categoría</span>
-                    <span class="text-right text-lg">${this._movementDetail.category}</span>
-                </div>
-                <div class="grid grid-cols-2">
-                    <span class="text-gray-400">Fecha</span>
-                    <span class="text-right text-lg">${this._movementDetail.date}</span>
-                </div>
-                <div class="grid grid-cols-2">
-                    <span class="text-gray-400">Descripción</span>
-                    <span class="text-right text-lg">${this._movementDetail.description}</span>
-                </div>
-                </div>
-
-                <div class="mt-8 text-center">
-                <button
-                    class="text-pink-300 cursor-pointer font-medium py-2 w-full rounded-full transition-colors duration-300 hover:text-pink-200"
-                    @click=${this.closeModal}>
-                    Cerrar
-                </button>
-                </div>
-            </div>
-            </div> 
-          `
+            ${this._movementDetail ? 
+                html`
+                 <modal-detail @close-detail=${this.closeModal}
+                    type=${this._movementDetail.type}
+                    amount=${this._movementDetail.amount}
+                    currency=${this._movementDetail.currency}
+                    category=${this._movementDetail.category}
+                    date=${this._movementDetail.date}
+                    description=${this._movementDetail.description}
+                 ></modal-detail>
+                `
                 : ''}
         `;
     }

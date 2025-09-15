@@ -12,6 +12,7 @@ export class RegisterPage extends LitElement {
     ];
 
     static properties = {
+        _options: { type: Array, state: true },
         formData: { type: Object },
     };
 
@@ -24,6 +25,24 @@ export class RegisterPage extends LitElement {
             description: "",
             type: "spent",
         };
+
+        this._options = [
+            {
+                value: "food", label: "Alimentos"
+            },
+            {
+                value: "transport", label: "Transporte"
+            },
+            {
+                value: "entertainment", label: "Entretenimiento"
+            },
+            {
+                value: "utilities", label: "Servicios"
+            },
+            {
+                value: "other", label: "Otros"
+            }
+        ]
     }
 
     updateForm(property = '', value = '') {
@@ -94,10 +113,7 @@ export class RegisterPage extends LitElement {
             <!-- Categoría -->
             <div class="flex justify-center mb-4">
                 <div class="w-full sm:w-1/2 md:w-full lg:w-1/2">
-                <select-control label="Categoría" name="category" .value=${this.formData.category} .options=${[ {
-                value: "food" , label: "Alimentos" }, { value: "transport" , label: "Transporte" }, {
-                value: "entertainment" , label: "Entretenimiento" }, { value: "utilities" , label: "Servicios" }, {
-                value: "other" , label: "Otros" }, ]} @value-changed=${this.handleValueChanged}></select-control>
+                <select-control label="Categoría" name="category" .value=${this.formData.category} .options=${this._options} @value-changed=${this.handleValueChanged}></select-control>
                 </div>
             </div>
 

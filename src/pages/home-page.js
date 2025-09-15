@@ -6,6 +6,7 @@ import '../components/user-profile';
 import '../components/menu-sidebar';
 import '../components/menu-float';
 import '../components/toggle-switch';
+import '../components/modal-detail';
 import { formatThousands } from '../Utils/format';
 
 export class HomePage extends LitElement {
@@ -28,7 +29,8 @@ export class HomePage extends LitElement {
     _items: { type: Array, state: true },
     _availableAmount: { type: Number, state: true },
     _totalIncome: { type: Number, state: true },
-    _totalSpent: { type: Number, state: true }
+    _totalSpent: { type: Number, state: true },
+    _movementDetail: { type: Object, state: true },
   }
 
   constructor() {
@@ -42,7 +44,6 @@ export class HomePage extends LitElement {
   firstUpdated() {
     this.calculateTotals();
   }
-
   calculateTotals() {
     if (this._items.length === 0) return;
 
@@ -51,16 +52,18 @@ export class HomePage extends LitElement {
 
     this._availableAmount = this._totalIncome - this._totalSpent;
   }
-
   handleMovementClick(e) {
-    console.log('Movimento 1 clickeado:', e.detail);
+    this._movementDetail = e.detail;
+  }
+  closeModal() {
+    this._movementDetail = null;
   }
 
   render() {
 
     const items = this._items.length === 0 ? html`<p class="text-white text-center">No se encontraron movimientos</p>` :
       this._items.map(item => html`
-            <card-movement @transaction-click=${this.handleMovementClick} category="${item.category}" amount="${item.amount}"
+            <card-movement @detail-click=${this.handleMovementClick} category="${item.category}" amount="${item.amount}"
               date="${item.date}" description="${item.description}" type="${item.type}">
             </card-movement>
             `);
@@ -90,6 +93,19 @@ export class HomePage extends LitElement {
           </div>
         </div>
       </div>
+
+      ${this._movementDetail ? 
+                html`
+                 <modal-detail @close-detail=${this.closeModal}
+                    type=${this._movementDetail.type}
+                    amount=${this._movementDetail.amount}
+                    currency=${this._movementDetail.currency}
+                    category=${this._movementDetail.category}
+                    date=${this._movementDetail.date}
+                    description=${this._movementDetail.description}
+                 ></modal-detail>
+                `
+                : ''}
         `
   }
 }

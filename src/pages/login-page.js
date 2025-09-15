@@ -11,8 +11,6 @@ export class LoginPage extends LitElement {
 
     login() {
         Router.go('/admin/home');
-        /* window.history.pushState({}, '', '/admin');
-        window.dispatchEvent(new PopStateEvent('popstate')); */
     }
 
     render() {
