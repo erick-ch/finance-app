@@ -23,11 +23,12 @@ export class CardAmount extends LitElement {
 
     render() {
         const bgColor = this.type === 'income' ? 'bg-[#B0D2C2]' : 'bg-[#FAD3D2]'
+        const title = this.type === 'income' ? `Ingresos` : `Gastos`
 
         return html`
         <div class="${bgColor} p-6 rounded-3xl shadow-lg relative w-full">
         <div class="text-gray-800 text-lg font-semibold text-black">
-            Ingresos
+            ${title}
         </div>
         <div class="text-2xl font-bold mt-2 text-black mb-3">
             ${formatThousands(this.amount)}

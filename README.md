@@ -22,12 +22,6 @@ El objetivo del proyecto es aprender **Lit v3** mientras se desarrolla una app f
 
 ---
 
-## 🌍 Prueba la demo
-
-👉 [Haz clic aquí para probar la aplicación](https://finance-app-lit.netlify.app/)
-
----
-
 ## 📦 Instalación y ejecución
 
 Clona el repositorio e instala las dependencias:
