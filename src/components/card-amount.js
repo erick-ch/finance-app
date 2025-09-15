@@ -1,5 +1,6 @@
 import { html, LitElement, unsafeCSS } from "lit";
 import tailwind from '../tailwind.generated.css?inline';
+import { formatThousands } from '../Utils/format';
 
 export class CardAmount extends LitElement {
 
@@ -29,7 +30,7 @@ export class CardAmount extends LitElement {
             Ingresos
         </div>
         <div class="text-2xl font-bold mt-2 text-black mb-3">
-            ${this.currency} ${this.amount}
+            ${formatThousands(this.amount)}
         </div>
         <svg class="absolute bottom-4 right-4 text-gray-800 w-8 h-8 rotate-12" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M16 18l-6-6-4 4-2-2"></path>

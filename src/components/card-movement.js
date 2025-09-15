@@ -1,5 +1,6 @@
 import { html, LitElement, unsafeCSS } from "lit";
 import tailwind from '../tailwind.generated.css?inline';
+import { formatThousands } from '../Utils/format';
 
 export class CardMovement extends LitElement {
 
@@ -28,7 +29,7 @@ export class CardMovement extends LitElement {
 
     formatAmount() {
         const sign = this.type === 'income' ? '+' : '-';
-        return `${sign} S/${this.amount}`;
+        return `${sign} ${formatThousands(this.amount)}`;
     }
     getAmountColor() {
         return this.type === 'income' ? 'text-[#B0D2C2]' : 'text-[#FAD3D2]';
@@ -43,8 +44,7 @@ export class CardMovement extends LitElement {
             type: this.type
         };
 
-        // Emitir evento personalizado con los datos
-        this.dispatchEvent(new CustomEvent('transaction-click', {
+        this.dispatchEvent(new CustomEvent('detail-click', {
             detail: transactionData,
             bubbles: true,
             composed: true
@@ -57,7 +57,7 @@ export class CardMovement extends LitElement {
                 class="bg-[#2C2C2C] rounded-lg p-4 mb-3 cursor-pointer hover:bg-[#474747] transition-colors duration-200 flex justify-between items-center"
                 @click=${this.handleClick}
             >
-                <div class="flex-1">
+                <div class="flex-1 text-left">
                 <h3 class="text-white font-medium text-base mb-1">
                     ${this.category}
                 </h3>

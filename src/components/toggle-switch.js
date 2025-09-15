@@ -12,32 +12,38 @@ class ToggleSwitch extends LitElement {
 
     constructor() {
         super();
-        this._isIncome = true; // Por defecto, 'Ingreso' está activo
+        this._isIncome = false; // Por defecto, 'Ingreso' está activo
     }
 
     _toggleState(isIncome) {
         this._isIncome = isIncome;
+
+        this.dispatchEvent(new CustomEvent("value-changed", {
+            detail: { value: isIncome ? 'income' : 'spent' },
+            bubbles: true,
+            composed: true
+        }))
     }
 
     render() {
         const incomeClasses = this._isIncome
-            ? 'bg-green-600 text-white font-bold'
-            : 'text-gray-400';
+            ? 'bg-[#B0D2C2] text-black font-bold'
+            : 'bg-[#2C2C2C]';
         const expenseClasses = !this._isIncome
-            ? 'bg-red-600 text-white font-bold'
-            : 'text-gray-400';
+            ? 'bg-[#FAD3D2] text-black font-bold'
+            : 'bg-[#2C2C2C]';
 
         return html`
-            <div class="flex rounded-full overflow-hidden w-64 h-12 bg-gray-700 shadow-inner">
+            <div class="flex rounded-full overflow-hidden w-64 h-12 bg-[#2C2C2C] shadow-inner">
                 <button
                     @click="${() => this._toggleState(true)}"
-                    class="flex-1 rounded-full transition-colors duration-300 ease-in-out ${incomeClasses}"
+                    class="flex-1 cursor-pointer rounded-full transition-colors duration-300 ease-in-out ${incomeClasses}"
                 >
                     Ingreso
                 </button>
                 <button
                     @click="${() => this._toggleState(false)}"
-                    class="flex-1 rounded-full transition-colors duration-300 ease-in-out ${expenseClasses}"
+                    class="flex-1 cursor-pointer rounded-full transition-colors duration-300 ease-in-out ${expenseClasses}"
                 >
                     Gasto
                 </button>
